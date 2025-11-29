@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sachin Karki — System Analyst & Full-Stack Developer</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Inter", sans-serif;
+      background: #0d0d12;
+      color: #eaeaea;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: auto;
+      padding: 40px 20px;
+    }
+
+    header {
+      text-align: center;
+      padding: 120px 20px 80px;
+      animation: fadeInUp 1.2s ease forwards;
+    }
+
+    h1 {
+      font-size: 3rem;
+      margin-bottom: 10px;
+      background: linear-gradient(90deg, #61dafb, #b084f7);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    h2 {
+      font-size: 1.2rem;
+      font-weight: 400;
+      color: #9ea0a8;
+    }
+
+    .section-title {
+      font-size: 1.6rem;
+      border-left: 4px solid #61dafb;
+      padding-left: 10px;
+      margin-top: 60px;
+      margin-bottom: 20px;
+      transition: 0.5s;
+    }
+
+    .section-title:hover {
+      color: #61dafb;
+      text-shadow: 0 0 8px #61dafb;
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .skill-card {
+      background: #1a1a22;
+      padding: 20px;
+      border-radius: 10px;
+      border: 1px solid #2e2e39;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .skill-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 0 20px rgba(97,218,251,0.5);
+    }
+
+    footer {
+      margin-top: 80px;
+      text-align: center;
+      padding: 40px;
+      color: #7a7a88;
+    }
+
+    /* Animations */
+    @keyframes fadeInUp {
+      0% { opacity: 0; transform: translateY(30px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeIn {
+      0% { opacity: 0; }
+      100% { opacity: 1; }
+    }
+
+    header, .about, .skills, .projects {
+      opacity: 0;
+      animation: fadeInUp 1.2s ease forwards;
+    }
+
+    .about { animation-delay: 0.4s; }
+    .skills { animation-delay: 0.6s; }
+    .projects { animation-delay: 0.8s; }
+
+    .visible {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Sachin Karki</h1>
+    <h2>System Analyst • Full-Stack Developer • Tech Mentor</h2>
+  </header>
+
+  <div class="container">
+
+    <div class="about">
+      <h3 class="section-title">About Me</h3>
+      <p>
+        I’m a Bachelor of Information Technology graduate from Federation University, currently working as a System Analyst. I solve systems problems, optimise workflows, and design tech solutions — but my passion is building. I love full-stack development, experimenting with modern frameworks, and creating tools that actually make life easier.
+      </p>
+      <p>
+        Outside work, I run mentoring and coaching sessions to support students and emerging developers in their tech journey.
+      </p>
+    </div>
+
+    <div class="skills">
+      <h3 class="section-title">Technical Skills</h3>
+      <div class="skills-grid">
+        <div class="skill-card">
+          <h4>Frontend</h4>
+          <p>React, Next.js, TailwindCSS, JavaScript, TypeScript</p>
+        </div>
+        <div class="skill-card">
+          <h4>Backend</h4>
+          <p>Node.js, Express, Python, Django, REST APIs</p>
+        </div>
+        <div class="skill-card">
+          <h4>Cloud & Deployment</h4>
+          <p>Vercel, Netlify, Firebase, Render, GitHub Pages, Docker</p>
+        </div>
+        <div class="skill-card">
+          <h4>Other</h4>
+          <p>System Analysis, Mentoring, CI/CD, Database Design</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="projects">
+      <h3 class="section-title">Recent Projects</h3>
+      <p>
+        I love exploring new ideas — from web apps to automation tools. Projects I’m currently working on include:
+      </p>
+      <ul>
+        <li>Full-stack E-commerce platform with React frontend, Node.js/Express backend, MongoDB database, and payment integration</li>
+        <li>History-focused YouTube project using AI-assisted visuals</li>
+        <li>AI-powered task management web app with real-time collaboration, notifications, and analytics dashboard</li>
+      </ul>
+    </div>
+  </div>
+
+  <footer>
+    © 2025 Sachin Karki · Built with passion and caffeine
+  </footer>
+
+  <script>
+    // Typing Effect
+    const title = document.querySelector('h2');
+    const text = title.textContent;
+    title.textContent = '';
+    let i = 0;
+    function type() {
+      if (i < text.length) {
+        title.textContent += text.charAt(i);
+        i++;
+        setTimeout(type, 60);
+      }
+    }
+    type();
+
+    // Scroll Reveal
+    const revealElements = document.querySelectorAll('.about, .skills, .projects');
+    const revealOnScroll = () => {
+      const trigger = window.innerHeight * 0.9;
+      revealElements.forEach(el => {
+        const top = el.getBoundingClientRect().top;
+        if (top < trigger) el.classList.add('visible');
+      });
+    };
+    window.addEventListener('scroll', revealOnScroll);
+    revealOnScroll();
+
+    // Particle Background with connected lines
+    const canvas = document.createElement('canvas');
+    document.body.appendChild(canvas);
+    canvas.style.position = 'fixed';
+    canvas.style.top = 0;
+    canvas.style.left = 0;
+    canvas.style.zIndex = -1;
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+
+    function initParticles() {
+      canvas.width = innerWidth;
+      canvas.height = innerHeight;
+      particles = [];
+      for (let i = 0; i < 80; i++) {
+        particles.push({ x: Math.random()*canvas.width, y: Math.random()*canvas.height, r: Math.random()*2+1, dx: Math.random()*0.6-0.3, dy: Math.random()*0.6-0.3 });
+      }
+    }
+
+    function drawConnections() {
+      for (let i = 0; i < particles.length; i++) {
+        for (let j = i+1; j < particles.length; j++) {
+          let dx = particles[i].x - particles[j].x;
+          let dy = particles[i].y - particles[j].y;
+          let dist = Math.sqrt(dx*dx + dy*dy);
+          if (dist < 100) {
+            ctx.beginPath();
+            ctx.moveTo(particles[i].x, particles[i].y);
+            ctx.lineTo(particles[j].x, particles[j].y);
+            ctx.strokeStyle = 'rgba(97,218,251,' + (1 - dist/100) + ')';
+            ctx.lineWidth = 0.5;
+            ctx.stroke();
+          }
+        }
+      }
+    }
+
+    function animateParticles() {
+      ctx.clearRect(0,0,canvas.width,canvas.height);
+      particles.forEach(p => {
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI*2);
+        ctx.fillStyle = '#444';
+        ctx.fill();
+        p.x += p.dx;
+        p.y += p.dy;
+        if (p.x < 0 || p.x > canvas.width) p.dx *= -1;
+        if (p.y < 0 || p.y > canvas.height) p.dy *= -1;
+      });
+      drawConnections();
+      requestAnimationFrame(animateParticles);
+    }
+
+    initParticles();
+    animateParticles();
+    window.onresize = initParticles;
+  </script>
+</body>
+</html>
